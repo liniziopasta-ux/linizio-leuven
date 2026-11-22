@@ -15,8 +15,10 @@
       "reason_en": "Holiday "
     },
     {
-      "start": "2026-11-09 09:00",
-      "end": "2026-11-11 21:00"
+      "start": "2026-11-23 00:00",
+      "end": "2026-11-23 23:59",
+      "reason_nl": "Uitzonderlijke gesloten ",
+      "reason_en": "Exceptional closed"
     }
   ],
   "middag_nl": "Ma–Vr: 12:00–13:15",
