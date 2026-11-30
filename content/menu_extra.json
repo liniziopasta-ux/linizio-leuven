@@ -23,7 +23,10 @@
     {
       "name_nl": "Burrata",
       "name_en": "Burrata",
-      "price": "6.00"
+      "price": "6.00",
+      "desc_nl": "Voeg burrata toe aan elk recept (behalve visgerechten) voor extra romigheid\n\n“Burrata – Verse Italiaanse kaas uit Puglia met een zachte mozzarellabuitenkant en een romige, smeuïge kern. Een echte Italiaanse specialiteit.”",
+      "desc_en": "Add burrata to any recipe (except fish dishes) for extra creaminess\n\n“Burrata – A premium fresh Italian cheese from Puglia, featuring a delicate mozzarella shell filled with a luscious, creamy heart. Rich, smooth, and indulgent.”",
+      "in_suggesties": true
     },
     {
       "name_nl": "Parmezaan",

@@ -20,7 +20,8 @@
       "sold_out": false,
       "name": "🐚NERO SEPPIA MET VONGOLE ",
       "desc_en": "🐚Nero Seppia MET VONGOLE\nSquid ink spaghetti, cherry tomatoes, garlic, extra virgin olive oil, white wine, parsley, sea salt, black pepper",
-      "desc_nl": "🐚Nero Seppia MET VONGOLE\nSpaghetti al nero di seppia, kers tomaatjes, knoflook, extra vierge olijfolie, witte wijn, peterselie, zeezout, zwarte peper"
+      "desc_nl": "🐚Nero Seppia MET VONGOLE\nSpaghetti al nero di seppia, kers tomaatjes, knoflook, extra vierge olijfolie, witte wijn, peterselie, zeezout, zwarte peper",
+      "in_suggesties": true
     },
     {
       "price": 20.5,
@@ -93,7 +94,8 @@
       "desc_en": "King prawns, shiitake, garlic, olive oil, cream, pepper, turmeric, parsley, black pepper, Parmesan cheese",
       "price": 20.5,
       "kv": "",
-      "sold_out": false
+      "sold_out": false,
+      "in_suggesties": true
     },
     {
       "name": "🐚 VONGOLE MET LINGUINE",
@@ -101,14 +103,16 @@
       "desc_en": "Olive oil, garlic, parsley, cherry tomatoes, clams",
       "price": 20.5,
       "kv": "",
-      "sold_out": false
+      "sold_out": false,
+      "in_suggesties": true
     },
     {
       "price": 20.5,
       "sold_out": false,
       "name": "🐚 VONGOLE MET GNOCCHI",
       "desc_nl": "\nOlijfolie, look, peterselie, kerstomaatjes, vongole, schelpen",
-      "desc_en": "🐚 VONGOLE con GNOCCHI\nOlive oil, garlic, parsley, cherry tomatoes, vongole, clams"
+      "desc_en": "🐚 VONGOLE con GNOCCHI\nOlive oil, garlic, parsley, cherry tomatoes, vongole, clams",
+      "in_suggesties": true
     },
     {
       "name": "🐟 ZALM",
@@ -132,6 +136,15 @@
       "price": 18.5,
       "kv": "",
       "sold_out": false
+    },
+    {
+      "sold_out": false,
+      "name": "🐟 SHIITAKE AL SALMONE",
+      "price": 20.5,
+      "kv": "",
+      "desc_nl": "Shiitake, olijfolie, look, zalm, platte peterselie, room, zwarte peper",
+      "desc_en": "Shiitake, olive oil, garlic, salmon, flat-leaf parsley, cream, black pepper",
+      "in_suggesties": true
     }
   ]
 }

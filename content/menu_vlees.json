@@ -1,13 +1,6 @@
 {
   "items": [
     {
-      "price": 6.5,
-      "sold_out": false,
-      "name": "🧀 EXTRA BURRATA?!",
-      "desc_nl": "Voeg burrata toe aan elk recept (behalve visgerechten) voor extra romigheid “Burrata – Verse Italiaanse kaas uit Puglia met een zachte mozzarellabuitenkant en een romige, smeuïge kern. Een echte Italiaanse specialiteit.”",
-      "desc_en": "Add burrata to any recipe (except fish dishes) for extra creaminess “Burrata – A premium fresh Italian cheese from Puglia, featuring a delicate mozzarella shell filled with a luscious, creamy heart. Rich, smooth, and indulgent.”"
-    },
-    {
       "name": "🥩 🌶️ ARRABBIATA CON SALAME",
       "desc_nl": "Kerstomatensaus, look, pikante salami, pilipili, basilicum, PARMIGIANO REGGIANO D.O.P",
       "desc_en": "Cherry tomato sauce, garlic, spicy salami, chilli, basil, PARMIGIANO REGGIANO D.O.P",
@@ -195,14 +188,16 @@
       "sold_out": false,
       "name": "🥩 🥓  SHIITAKE MET SPEK ALTO ADIGE IGP",
       "desc_nl": "Shiitake, geroosterd spek Alto Adige, ajuin, olijfolie, room, zwarte peper, Parmezaan kaas",
-      "desc_en": " Shiitake met Spek Alto Adige IGP\nShiitake, roasted Alto Adige bacon, onion, olive oil, cream, black pepper, Parmesan cheese"
+      "desc_en": " Shiitake met Spek Alto Adige IGP\nShiitake, roasted Alto Adige bacon, onion, olive oil, cream, black pepper, Parmesan cheese",
+      "in_suggesties": true
     },
     {
       "price": 17.5,
       "sold_out": false,
       "name": "🥩VODKA",
       "desc_nl": "Olijfolie,ajuin,”vlees pancetta”,tomaten saus,room,platte peterselie ,zwarte peper, PARMIGIANO REGGIANO D.O.P,VODKA.\n",
-      "desc_en": "Olive oil, onion, meat pancetta, tomato sauce, cream, flat parsley, black pepper, PARMIGIANO REGGIANO D.O.P, VODKA."
+      "desc_en": "Olive oil, onion, meat pancetta, tomato sauce, cream, flat parsley, black pepper, PARMIGIANO REGGIANO D.O.P, VODKA.",
+      "in_suggesties": true
     },
     {
       "price": 17.5,
@@ -210,7 +205,17 @@
       "name": "🥩 🥒 ZUCCHINE E RICOTTA",
       "desc_nl": "Tomatensaus, courgettes, ajuin, spek, witte wijn, ricottakaas, verse room, peterselie, zwarte peper, PARMIGIANO REGGIANO D.O.P",
       "desc_en": "Tomato sauce, zucchini, onion, bacon, white wine, ricotta cheese, fresh cream, parsley, black pepper, PARMIGIANO REGGIANO D.O.P",
-      "kv": "KV €24,00🥡🥡 medium bekers"
+      "kv": "KV €24,00🥡🥡 medium bekers",
+      "in_suggesties": true
+    },
+    {
+      "sold_out": false,
+      "name": "🎃 BURRATA & SPECK ALTO ADIGE & POMPOEN CREME",
+      "price": 18.5,
+      "kv": "",
+      "desc_nl": "Pompoen, room, krokante reepjes Speck Alto Adige, extra vergine olijfolie, sjalot, burrata, zout, peper",
+      "desc_en": "Pumpkin, cream, crispy Speck Alto Adige strips, extra virgin olive oil, shallot, burrata, salt, pepper",
+      "in_suggesties": true
     }
   ]
 }
