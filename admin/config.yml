@@ -15,26 +15,13 @@ collections:
       preview: false
     files:
 
-      # ── MENU: SUGGESTIES ────────────────────────────────────────────────
+      # ── MENU: SUGGESTIES (only the order — dishes come from ⭐ in the other tabs) ──
       - name: "menu_suggesties"
-        label: "⭐ Menu – Suggesties"
+        label: "⭐ Suggesties – volgorde / order"
         file: "content/menu_suggesties.json"
         format: json
         fields:
-          - label: "Gerechten / Dishes"
-            name: "items"
-            widget: "list"
-            collapsed: true
-            summary: "{{fields.name}}{{fields.sold_out | ternary('   ❌ UITVERKOCHT', '')}}"
-            fields:
-              - { label: "❌ Uitverkocht / Sold out", name: "sold_out", widget: "boolean", default: false, required: false, hint: "Aan = tijdelijk niet beschikbaar (grijs op de website)" }
-              - { label: "Naam (NL/IT)", name: "name", widget: "string" }
-              - { label: "Prijs (€) — leeg als alleen KV", name: "price", widget: "number", value_type: "float", min: 0, max: 100, step: 0.50, required: false, default: 0 }
-              - { label: "KV prijs (bijv: KV €23)", name: "kv", widget: "string", required: false, hint: "Als het gerecht ALLEEN als KV verkocht wordt, laat dan de gewone prijs leeg." }
-              - { label: "Ingrediënten NL", name: "desc_nl", widget: "text" }
-              - { label: "Ingredients EN", name: "desc_en", widget: "text" }
-          - { label: "📝 Notitie NL (onderaan tab, leeg = verborgen)", name: "note_nl", widget: "string", required: false, hint: "Bijv: Suggesties wisselen regelmatig. Vraag naar de weekspecial!" }
-          - { label: "📝 Note EN (bottom of tab, empty = hidden)", name: "note_en", widget: "string", required: false, hint: "E.g: Suggestions change regularly. Ask about the weekly special!" }
+          - { label: "⭐ Gerechten in Suggesties – volgorde", name: "order", widget: "suggesties_order", required: false, hint: "Verschuif met ▲ ▼ en druk op Publish. Gerechten kiest u met ⭐ Ook in Suggesties in Vegetarisch, Vlees, Vis of Supplementen." }
 
       # ── MENU: VEGETARISCH ───────────────────────────────────────────────
       - name: "menu_vegetarisch"
@@ -46,9 +33,10 @@ collections:
             name: "items"
             widget: "list"
             collapsed: true
-            summary: "{{fields.name}}{{fields.sold_out | ternary('   ❌ UITVERKOCHT', '')}}"
+            summary: "{{fields.name}}{{fields.in_suggesties | ternary('  ⭐', '')}}{{fields.sold_out | ternary('   ❌ UITVERKOCHT', '')}}"
             fields:
               - { label: "❌ Uitverkocht / Sold out", name: "sold_out", widget: "boolean", default: false, required: false, hint: "Aan = tijdelijk niet beschikbaar (grijs op de website)" }
+              - { label: "⭐ Ook in Suggesties / Also in Suggestions", name: "in_suggesties", widget: "boolean", default: false, required: false, hint: "Aan = dit gerecht staat ook in de tab Suggesties (zelfde prijs en uitverkocht-status)." }
               - { label: "Naam (NL/IT)", name: "name", widget: "string" }
               - { label: "Prijs (€) — leeg als alleen KV", name: "price", widget: "number", value_type: "float", min: 0, max: 100, step: 0.50, required: false, default: 0 }
               - { label: "KV prijs (optioneel)", name: "kv", widget: "string", required: false, hint: "Laat leeg als er geen koppelverkoop is" }
@@ -65,9 +53,10 @@ collections:
             name: "items"
             widget: "list"
             collapsed: true
-            summary: "{{fields.name}}{{fields.sold_out | ternary('   ❌ UITVERKOCHT', '')}}"
+            summary: "{{fields.name}}{{fields.in_suggesties | ternary('  ⭐', '')}}{{fields.sold_out | ternary('   ❌ UITVERKOCHT', '')}}"
             fields:
               - { label: "❌ Uitverkocht / Sold out", name: "sold_out", widget: "boolean", default: false, required: false, hint: "Aan = tijdelijk niet beschikbaar (grijs op de website)" }
+              - { label: "⭐ Ook in Suggesties / Also in Suggestions", name: "in_suggesties", widget: "boolean", default: false, required: false, hint: "Aan = dit gerecht staat ook in de tab Suggesties (zelfde prijs en uitverkocht-status)." }
               - { label: "Naam (NL/IT)", name: "name", widget: "string" }
               - { label: "Prijs (€) — leeg als alleen KV", name: "price", widget: "number", value_type: "float", min: 0, max: 100, step: 0.50, required: false, default: 0 }
               - { label: "KV prijs (optioneel)", name: "kv", widget: "string", required: false, hint: "Laat leeg als er geen koppelverkoop is" }
@@ -84,9 +73,10 @@ collections:
             name: "items"
             widget: "list"
             collapsed: true
-            summary: "{{fields.name}}{{fields.sold_out | ternary('   ❌ UITVERKOCHT', '')}}"
+            summary: "{{fields.name}}{{fields.in_suggesties | ternary('  ⭐', '')}}{{fields.sold_out | ternary('   ❌ UITVERKOCHT', '')}}"
             fields:
               - { label: "❌ Uitverkocht / Sold out", name: "sold_out", widget: "boolean", default: false, required: false, hint: "Aan = tijdelijk niet beschikbaar (grijs op de website)" }
+              - { label: "⭐ Ook in Suggesties / Also in Suggestions", name: "in_suggesties", widget: "boolean", default: false, required: false, hint: "Aan = dit gerecht staat ook in de tab Suggesties (zelfde prijs en uitverkocht-status)." }
               - { label: "Naam (NL/IT)", name: "name", widget: "string" }
               - { label: "Prijs (€) — leeg als alleen KV", name: "price", widget: "number", value_type: "float", min: 0, max: 100, step: 0.50, required: false, default: 0 }
               - { label: "KV prijs (optioneel)", name: "kv", widget: "string", required: false, hint: "Laat leeg als er geen koppelverkoop is" }
@@ -103,11 +93,14 @@ collections:
             name: "items"
             widget: "list"
             collapsed: true
-            summary: "{{fields.name_nl}} — € {{fields.price}}"
+            summary: "{{fields.name_nl}} — € {{fields.price}}{{fields.in_suggesties | ternary('  ⭐', '')}}"
             fields:
+              - { label: "⭐ Ook in Suggesties / Also in Suggestions", name: "in_suggesties", widget: "boolean", default: false, required: false, hint: "Aan = dit supplement staat ook in de tab Suggesties (als + Toevoeging)." }
               - { label: "Naam NL", name: "name_nl", widget: "string" }
               - { label: "Name EN", name: "name_en", widget: "string" }
               - { label: "Prijs (€)", name: "price", widget: "number", value_type: "float", min: 0, max: 100, step: 0.10 }
+              - { label: "Beschrijving NL (alleen in Suggesties, optioneel)", name: "desc_nl", widget: "text", required: false }
+              - { label: "Description EN (only in Suggestions, optional)", name: "desc_en", widget: "text", required: false }
 
       # ── OPENING HOURS ─────────────────────────────────────────────────────
       - name: "hours"

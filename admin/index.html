@@ -36,5 +36,70 @@
 </head>
 <body>
   <script src="https://unpkg.com/decap-cms@3.12.2/dist/decap-cms.js"></script>
+  <script>
+    // "⭐ Suggesties" page: shows every dish switched on with "⭐ Ook in Suggesties" in
+    // Vegetarisch / Vlees / Vis / Supplementen, with ▲ ▼ buttons to set the order.
+    // Saved as a list of dish names ("order" in content/menu_suggesties.json).
+    // Newly switched-on dishes appear at the bottom until moved.
+    (function () {
+      if (!window.CMS || !window.createClass || !window.h) return;
+      var h = window.h;
+      var TABS = [['menu_vegetarisch', 'Vegetarisch', 'name'], ['menu_vlees', 'Vlees', 'name'], ['menu_vis', 'Vis', 'name'], ['menu_extra', 'Supplementen', 'name_nl']];
+      function key(n) { return String(n || '').toUpperCase().replace(/[^\p{L}\p{N}]+/gu, ''); }
+      function toArr(v) { if (v && v.toJS) v = v.toJS(); return Array.isArray(v) ? v : []; }
+      function btn(off) {
+        return { width: '44px', height: '40px', marginLeft: '6px', border: '1px solid #c9c4bb', borderRadius: '6px',
+                 background: '#fff', fontSize: '18px', cursor: off ? 'default' : 'pointer', opacity: off ? 0.3 : 1 };
+      }
+      var Control = window.createClass({
+        getInitialState: function () { return { dishes: null, error: '' }; },
+        componentDidMount: function () {
+          var self = this;
+          Promise.all(TABS.map(function (t) {
+            return Promise.resolve(self.props.loadEntry('settings', t[0])).then(function (e) { return { t: t, data: (e && e.data) || {} }; });
+          })).then(function (res) {
+            var list = [], seen = {};
+            res.forEach(function (r) {
+              (r.data.items || []).forEach(function (it) {
+                if (!it || !(it.in_suggesties === true || it.in_suggesties === 'true')) return;
+                var name = String(it[r.t[2]] || '').trim(), k = key(name);
+                if (k && !seen[k]) { seen[k] = true; list.push({ name: name, k: k, tab: r.t[1] }); }
+              });
+            });
+            self.setState({ dishes: list });
+          }).catch(function (e) { self.setState({ error: String((e && e.message) || e) }); });
+        },
+        ordered: function () {
+          var byK = {}, used = {}, out = [];
+          (this.state.dishes || []).forEach(function (d) { byK[d.k] = d; });
+          toArr(this.props.value).forEach(function (n) { var k = key(n); if (byK[k] && !used[k]) { used[k] = true; out.push(byK[k]); } });
+          (this.state.dishes || []).forEach(function (d) { if (!used[d.k]) out.push(d); });
+          return out;
+        },
+        move: function (i, step) {
+          var o = this.ordered(), j = i + step;
+          if (j < 0 || j >= o.length) return;
+          var t = o[i]; o[i] = o[j]; o[j] = t;
+          this.props.onChange(o.map(function (d) { return d.name; }));
+        },
+        render: function () {
+          var self = this;
+          if (this.state.error) return h('div', { style: { color: '#b00', padding: '8px' } }, 'Kon de gerechten niet laden: ' + this.state.error);
+          if (!this.state.dishes) return h('div', { style: { padding: '8px' } }, 'Gerechten laden…');
+          var o = this.ordered();
+          if (!o.length) return h('div', { style: { padding: '8px' } }, 'Nog geen gerechten met ⭐. Zet "⭐ Ook in Suggesties" aan bij een gerecht in Vegetarisch, Vlees, Vis of Supplementen.');
+          return h('ol', { style: { listStyle: 'none', margin: 0, padding: 0 } }, o.map(function (d, i) {
+            return h('li', { key: d.k, style: { display: 'flex', alignItems: 'center', padding: '8px 6px', borderBottom: '1px solid #e6e2da' } },
+              h('span', { style: { width: '28px', color: '#888', fontWeight: 700 } }, String(i + 1)),
+              h('span', { style: { flex: 1, minWidth: 0, fontSize: '15px' } }, d.name,
+                h('span', { style: { display: 'block', fontSize: '12px', color: '#8a8a8a', marginTop: '2px' } }, d.tab)),
+              h('button', { type: 'button', 'aria-label': 'Omhoog', disabled: i === 0, onClick: function () { self.move(i, -1); }, style: btn(i === 0) }, '▲'),
+              h('button', { type: 'button', 'aria-label': 'Omlaag', disabled: i === o.length - 1, onClick: function () { self.move(i, 1); }, style: btn(i === o.length - 1) }, '▼'));
+          }));
+        }
+      });
+      window.CMS.registerWidget('suggesties_order', Control, function () { return window.h('div', null); });
+    })();
+  </script>
 </body>
 </html>
