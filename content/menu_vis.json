@@ -146,6 +146,14 @@
       "desc_nl": "Shiitake, olijfolie, look, zalm, platte peterselie, room, zwarte peper",
       "desc_en": "Shiitake, olive oil, garlic, salmon, flat-leaf parsley, cream, black pepper",
       "in_suggesties": true
+    },
+    {
+      "sold_out": false,
+      "in_suggesties": false,
+      "price": 19.5,
+      "desc_nl": "🇧🇪 NEDERLANDS (VLAAMS)\nOlijfolie, lookcrème, pompoencrème, verse venusschelpen, verse peterselie en versgemalen zwarte peper.",
+      "desc_en": "🇬🇧 ENGLISH PUMPKIN & VONGOLE\nOlive oil, garlic cream, pumpkin cream, fresh clams, fresh parsley and freshly ground black pepper.",
+      "name": " POMPOEN 🎃 CON VONGOLE 🐚"
     }
   ]
 }
