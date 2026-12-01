@@ -207,7 +207,7 @@
     },
     {
       "sold_out": false,
-      "in_suggesties": false,
+      "in_suggesties": true,
       "price": 17,
       "name": "POMPOEN MET TUIN GROENTEN 🥒  🥦 🎃 🧄 ",
       "desc_nl": "🇧🇪 NEDERLANDS (VLAAMS)\nOlijfolie, lookcrème, pompoencrème, courgette, broccoli, Parmigiano Reggiano en versgemalen zwarte peper.\n",
