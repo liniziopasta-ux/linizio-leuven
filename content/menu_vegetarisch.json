@@ -204,6 +204,14 @@
       "desc_nl": "Shiitake, look, mascarpone, taleggio, gorgonzola, verse room, PARMIGIANO REGGIANO D.O.P, parmezaanschilfers, zwarte peper",
       "desc_en": "Shiitake, garlic, mascarpone, taleggio, gorgonzola, fresh cream, PARMIGIANO REGGIANO D.O.P, Parmesan shavings, black pepper",
       "in_suggesties": true
+    },
+    {
+      "sold_out": false,
+      "in_suggesties": false,
+      "price": 17,
+      "name": "POMPOEN MET TUIN GROENTEN 🥒  🥦 🎃 🧄 ",
+      "desc_nl": "🇧🇪 NEDERLANDS (VLAAMS)\nOlijfolie, lookcrème, pompoencrème, courgette, broccoli, Parmigiano Reggiano en versgemalen zwarte peper.\n",
+      "desc_en": "\n🇬🇧 ENGLISH\nOlive oil, garlic cream, pumpkin cream, courgettes, broccoli, Parmigiano Reggiano and freshly ground black pepper.\n"
     }
   ]
 }
