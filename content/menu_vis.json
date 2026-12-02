@@ -17,7 +17,7 @@
     },
     {
       "price": 21.5,
-      "sold_out": false,
+      "sold_out": true,
       "name": "🐚NERO SEPPIA MET VONGOLE ",
       "desc_en": "🐚Nero Seppia MET VONGOLE\nSquid ink spaghetti, cherry tomatoes, garlic, extra virgin olive oil, white wine, parsley, sea salt, black pepper",
       "desc_nl": "🐚Nero Seppia MET VONGOLE\nSpaghetti al nero di seppia, kers tomaatjes, knoflook, extra vierge olijfolie, witte wijn, peterselie, zeezout, zwarte peper",
@@ -104,12 +104,12 @@
       "desc_en": "Olive oil, garlic, parsley, cherry tomatoes, clams",
       "price": 20.5,
       "kv": "",
-      "sold_out": false,
+      "sold_out": true,
       "in_suggesties": true
     },
     {
       "price": 20.5,
-      "sold_out": false,
+      "sold_out": true,
       "name": "🐚 VONGOLE MET GNOCCHI",
       "desc_nl": "\nOlijfolie, look, peterselie, kerstomaatjes, vongole, schelpen",
       "desc_en": "🐚 VONGOLE con GNOCCHI\nOlive oil, garlic, parsley, cherry tomatoes, vongole, clams",
@@ -148,7 +148,7 @@
       "in_suggesties": true
     },
     {
-      "sold_out": false,
+      "sold_out": true,
       "in_suggesties": true,
       "price": 19.5,
       "desc_nl": "🇧🇪 NEDERLANDS \nPOMPEN MET VONGOLE (VLAAMS)\nOlijfolie, lookcrème, pompoencrème, verse venusschelpen, verse peterselie en versgemalen zwarte peper.",
