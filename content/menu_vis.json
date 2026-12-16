@@ -67,11 +67,11 @@
       "desc_en": "Fresh cream, cherry tomato sauce, cooked ham, mushrooms, garlic, onion, parsley, PARMIGIANO REGGIANO D.O.P, white wine, king prawns, black pepper",
       "price": "",
       "kv": "25,00🥡🥡 medium bekers ",
-      "sold_out": false
+      "sold_out": true
     },
     {
       "price": 20.5,
-      "sold_out": false,
+      "sold_out": true,
       "name": "🐟 🍄‍🟫 SHIITAKE MET ZALM",
       "desc_nl": "\nShiitake, olijfolie, look, zalm, platte peterselie, room, zwarte peper,curcuma",
       "desc_en": "\nShiitake, olive oil, garlic, salmon, flat-leaf parsley, cream, black pepper,curcuma"
@@ -97,7 +97,7 @@
       "desc_en": "King prawns, shiitake, garlic, olive oil, cream, pepper, turmeric, parsley, black pepper, Parmesan cheese",
       "price": 20.5,
       "kv": "",
-      "sold_out": false,
+      "sold_out": true,
       "in_suggesties": true
     },
     {
@@ -141,7 +141,7 @@
       "sold_out": false
     },
     {
-      "sold_out": false,
+      "sold_out": true,
       "name": "🐟 SHIITAKE AL SALMONE",
       "price": 20.5,
       "kv": "",
