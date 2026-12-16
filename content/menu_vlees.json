@@ -26,7 +26,8 @@
       "desc_nl": "Guanciale, kerstomaatjes, tomatensaus, een snuifje peper, Pecorino kaas",
       "desc_en": "Guanciale, cherry tomatoes, tomato sauce, a pinch of pepper, Pecorino cheese",
       "price": 19.5,
-      "kv": ""
+      "kv": "",
+      "sold_out": true
     },
     {
       "name": "🥩 BOLOGNESE",
@@ -94,7 +95,8 @@
       "desc_nl": "Guanciale, gepasteuriseerd eieren, Pecorino",
       "desc_en": "Guanciale, pasteurised eggs, Pecorino",
       "price": 19.5,
-      "kv": ""
+      "kv": "",
+      "sold_out": true
     },
     {
       "name": "🥩 CARBONARA CON PANNA ",
