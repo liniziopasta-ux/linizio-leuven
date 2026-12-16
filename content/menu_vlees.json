@@ -61,7 +61,7 @@
     },
     {
       "price": 18.5,
-      "sold_out": false,
+      "sold_out": true,
       "name": "🥩CASA “STOOFVLEES RAGÙ OP NAPOLITAANSE WIJZE ",
       "desc_nl": "Tomatensaus, stoofvlees met 'ragu saus op napolitaanse wijze', ajuin, ricotta, basilicum, PARMIGIANO REGGIANO D.O.P",
       "desc_en": "Tomato sauce, stew with 'ragu sauce in Neapolitan style', onion, ricotta, basil, PARMIGIANO REGGIANO D.O.P",
@@ -69,10 +69,11 @@
     },
     {
       "price": 18.5,
-      "sold_out": false,
+      "sold_out": true,
       "name": "🥩CASA “STOOFVLEES RAGÙ OP NAPOLITAANSE WIJZE MET “GNOCCHI “",
       "desc_nl": "Tomatensaus, stoofvlees met 'ragu saus op napolitaanse wijze', ajuin, ricotta, basilicum, PARMIGIANO REGGIANO D.O.P",
-      "desc_en": "Tomato sauce, stew with 'ragu sauce in Neapolitan style', onion, ricotta, basil, PARMIGIANO REGGIANO D.O.P"
+      "desc_en": "Tomato sauce, stew with 'ragu sauce in Neapolitan style', onion, ricotta, basil, PARMIGIANO REGGIANO D.O.P",
+      "in_suggesties": false
     },
     {
       "name": "🥩 CHEF",
@@ -111,7 +112,7 @@
     },
     {
       "price": 18.5,
-      "sold_out": false,
+      "sold_out": true,
       "name": "🥩 🧅 GENOVESE",
       "desc_nl": "🥩 🧅 Genovese\nTraditionele Napolitaanse saus van langzaam gestoofde uien met rundvlees, wortel en selder. Geserveerd met Parmezaan",
       "desc_en": "🥩 🧅 Genovese\nTraditional Neapolitan sauce of slow-braised onions with beef, carrot and celery. Served with Parmesan"
@@ -136,7 +137,7 @@
       "desc_en": "Cooked ham, fresh cream, PARMIGIANO REGGIANO D.O.P",
       "price": 16.5,
       "kv": "",
-      "sold_out": false
+      "sold_out": true
     },
     {
       "name": "🥩 🍄‍🟫 PANNA PROSCIUTTO E FUNGHI ( KAAS HESP & CHAMPIGNON)",
@@ -144,7 +145,7 @@
       "desc_en": "Cooked ham, fresh cream, mushrooms, parsley, PARMIGIANO REGGIANO D.O.P, black pepper",
       "price": 17.5,
       "kv": "",
-      "sold_out": false
+      "sold_out": true
     },
     {
       "name": "🥩 PAESANA",
@@ -152,7 +153,7 @@
       "desc_en": "Fresh cream, cherry tomato sauce, cooked ham, mushrooms, garlic, parsley, PARMIGIANO REGGIANO D.O.P",
       "price": 17.5,
       "kv": "KV €24,00🥡🥡 medium bekers ",
-      "sold_out": false
+      "sold_out": true
     },
     {
       "price": 18,
@@ -171,7 +172,7 @@
     },
     {
       "price": 17.5,
-      "sold_out": false,
+      "sold_out": true,
       "name": "🥩PANNA,PROSCIUTTO,BROCCOLI & GORGONZOLA ",
       "desc_nl": "Gekookte hesp, verse room, broccoli, look & gorgonzola, zwarte peper, PARMIGIANO REGGIANO D.O.P",
       "desc_en": "Cooked hesp, fresh cream, broccoli, garlic & gorgonzola, black pepper, PARMIGIANO REGGIANO D.O.P"
@@ -185,7 +186,7 @@
     },
     {
       "price": 18.5,
-      "sold_out": false,
+      "sold_out": true,
       "name": "🥩 🥓  SHIITAKE MET SPEK ALTO ADIGE IGP",
       "desc_nl": "Shiitake, geroosterd spek Alto Adige, ajuin, olijfolie, room, zwarte peper, Parmezaan kaas",
       "desc_en": " Shiitake met Spek Alto Adige IGP\nShiitake, roasted Alto Adige bacon, onion, olive oil, cream, black pepper, Parmesan cheese",
