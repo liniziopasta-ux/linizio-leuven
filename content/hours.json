@@ -10,13 +10,13 @@
   "closures": [
     {
       "start": "2026-12-21 00:00",
-      "end": "2027-01-04 23:59",
-      "reason_nl": "Kerstvakantie ",
-      "reason_en": "Holiday "
+      "end": "2027-01-04 23:59"
     },
     {
       "start": "2026-12-21 00:00",
-      "end": "2027-01-04 23:59"
+      "end": "2027-01-04 23:59",
+      "reason_nl": "Kerstvakantie ",
+      "reason_en": "Holiday "
     }
   ],
   "middag_nl": "Ma–Vr: 12:00–13:15",
