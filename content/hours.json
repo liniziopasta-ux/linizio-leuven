@@ -13,6 +13,10 @@
       "end": "2027-01-04 23:59",
       "reason_nl": "Kerstvakantie ",
       "reason_en": "Holiday "
+    },
+    {
+      "start": "2026-12-21 00:00",
+      "end": "2027-01-04 23:59"
     }
   ],
   "middag_nl": "Ma–Vr: 12:00–13:15",
