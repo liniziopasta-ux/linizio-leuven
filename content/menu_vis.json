@@ -33,7 +33,7 @@
     },
     {
       "price": 20.5,
-      "sold_out": false,
+      "sold_out": true,
       "desc_en": "🍤 Nero Seppia Scampi\nSquid ink spaghetti, yellow tomatoes (seasonal), cherry tomatoes, garlic, chilli, extra virgin olive oil, fresh basil",
       "name": "🍤 NERO SEPPIA SCAMPI",
       "desc_nl": "\nSpaghetti met inktvisinkt, gele tomaten (seizoensgebonden), rode kerstomaatjes, knoflook, chilipeper, extra vierge olijfolie, verse basilicum",
@@ -49,7 +49,7 @@
     },
     {
       "price": 20.5,
-      "sold_out": false,
+      "sold_out": true,
       "name": "🍤SCAMPI MET LINGUINE ",
       "desc_nl": "Kers tomatens,look, peterselie,scampi's,zwarte peper",
       "desc_en": "Cherry tomatoes, garlic, parsley, scampi, black pepper"
@@ -89,7 +89,7 @@
       "desc_en": "Cherry tomato sauce, garlic, parsley, courgette, king prawns, PARMIGIANO REGGIANO D.O.P, black pepper",
       "price": 18.5,
       "kv": "KV €25,00 🥡🥡 medium bekers ",
-      "sold_out": false
+      "sold_out": true
     },
     {
       "name": "🍤 🍄‍🟫 SCAMPI SHIITAKE",
