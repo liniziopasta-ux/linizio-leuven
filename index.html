@@ -4621,7 +4621,24 @@ if (window.netlifyIdentity) {
     (Array.isArray(d.closures) ? d.closures : []).forEach(function(c) {
       if (!c) return;
       var start = parseWhen(c.start, false), end = parseWhen(c.end, true);
-      if (start === null || end === null || end <= start) return;
+      if (start === null || end === null) return;
+      if (end <= start) {
+        // Typing slips in the admin: "Tot" on the same date (e.g. 00:00 → 00:00) = that whole day;
+        // "Tot" with the wrong year (31/12/2026 → 02/01/2026) = the next year that makes sense,
+        // only when that gives a closure of at most ~2 months. Anything else stays ignored.
+        var day0 = Math.floor(start / 1440);
+        if (Math.floor(end / 1440) === day0) end = (day0 + 1) * 1440;
+        else {
+          var em = String(c.end).trim().match(/^(\d{4})(-.*)$/), sy = parseInt(String(c.start).trim().slice(0, 4), 10);
+          end = null;
+          if (em && sy) [sy, sy + 1].some(function(y) {
+            var cand = parseWhen(y + em[2], true);
+            if (cand !== null && cand > start && cand - start <= 62 * 1440) { end = cand; return true; }
+            return false;
+          });
+          if (end === null) return;
+        }
+      }
       list.push({ start: start, end: end, reason_nl: (c.reason_nl || '').trim(), reason_en: (c.reason_en || '').trim() });
     });
     var openDays = {};
@@ -4703,6 +4720,14 @@ if (window.netlifyIdentity) {
     for (var i = 0; i <= 60; i++) {
       var info = dayInfo(addDays(st.now.date, i), st.cms);
       if (info.weekend) continue;
+      // a public holiday inside a planned closure is part of that closure, so the
+      // announcement stays one line (e.g. Christmas holidays across 25/12 and 01/01)
+      if (info.holiday) {
+        var dS = absMins(info.date, 0), dE = absMins(info.date, 24 * 60);
+        var cover = st.cms.closures.filter(function(cl) { return cl.start < dE && cl.end > dS; })[0];
+        if (cover) info = { date: info.date, weekend: false, holiday: false, open: false,
+          services: info.services.map(function(sv) { return { id: sv.id, start: sv.start, end: sv.end, open: false, closure: cover }; }) };
+      }
       // past the notice window, only keep going to find where an ongoing closure ends
       if (i > NOTICE_DAYS) {
         var tail = entries[entries.length - 1];
@@ -4721,14 +4746,29 @@ if (window.netlifyIdentity) {
       // "full" compares with the whole day, so an evening-only closure stays "'s avonds gesloten"
       var full = info.holiday || info.services.every(function(s) { return !s.open; });
       var last = entries[entries.length - 1];
-      // merge consecutive full closures (a weekend in between still counts as consecutive)
-      if (full && last && last.full && !last.holiday && !info.holiday && last.closure === c &&
+      // merge consecutive fully closed days into one line — planned closures and public holidays
+      // alike, even when entered as separate closures (a weekend in between still counts as consecutive)
+      if (full && last && last.full && !last.toPart &&
           Math.round((info.date - last.to) / DAY_MS) <= 3 &&
           [1, 2, 3].every(function(g) {
             var mid = addDays(last.to, g);
             return mid >= info.date || mid.getUTCDay() === 0 || mid.getUTCDay() === 6;
           })) {
         last.to = info.date;
+        if (!info.holiday) { last.holiday = false; if (!last.closure) last.closure = c; }   // a closure, not only holidays
+        continue;
+      }
+      // one closure that starts in the evening or ends after lunch: keep it on one line
+      var nextTo = function(a) {
+        return Math.round((info.date - a) / DAY_MS) <= 3 && [1, 2, 3].every(function(g) {
+          var mid = addDays(a, g); return mid >= info.date || mid.getUTCDay() === 0 || mid.getUTCDay() === 6; });
+      };
+      if (full && last && !last.full && last.svc === 'dinner' && c && last.closure === c && nextTo(last.to)) {
+        last.full = true; last.fromPart = 'dinner'; last.to = info.date; last.isToday = false;
+        continue;
+      }
+      if (!full && last && last.full && !last.toPart && c && last.closure === c && closedSvcs[0].id === 'lunch' && nextTo(last.to)) {
+        last.toPart = 'lunch'; last.to = info.date;
         continue;
       }
       if (i > NOTICE_DAYS) break;   // beyond the window: extend only, never add new lines
@@ -4737,14 +4777,20 @@ if (window.netlifyIdentity) {
     }
     return entries.map(function(e) {
       var txt;
-      if (!e.full) {
+      if (!e.full && e.isToday) {
+        txt = L === 'en'
+          ? (e.svc === 'lunch' ? 'Closed at lunch today' : 'Closed this evening')
+          : (e.svc === 'lunch' ? "Vandaag 's middags gesloten" : "Vandaag 's avonds gesloten");
+      } else if (!e.full) {
         txt = cap(dayLabel(e.from, L)) + ': ' + (L === 'en'
           ? (e.svc === 'lunch' ? 'closed at lunch' : 'closed in the evening')
           : (e.svc === 'lunch' ? "'s middags gesloten" : "'s avonds gesloten"));
       } else if (e.from.getTime() !== e.to.getTime()) {
+        var fromP = e.fromPart ? (L === 'en' ? ' (evening)' : " 's avonds") : '';
+        var toP = e.toPart ? (L === 'en' ? ' (lunch)' : " 's middags") : '';
         txt = L === 'en'
-          ? 'Closed from ' + dayLabel(e.from, L) + ' to ' + dayLabel(e.to, L)
-          : 'Gesloten van ' + dayLabel(e.from, L) + ' t.e.m. ' + dayLabel(e.to, L);
+          ? 'Closed from ' + dayLabel(e.from, L) + fromP + ' to ' + dayLabel(e.to, L) + toP
+          : 'Gesloten van ' + dayLabel(e.from, L) + fromP + ' t.e.m. ' + dayLabel(e.to, L) + toP;
       } else if (e.isToday) {
         txt = L === 'en' ? 'Closed today' : 'Vandaag gesloten';
       } else {
